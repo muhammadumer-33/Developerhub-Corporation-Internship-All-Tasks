@@ -1,0 +1,187 @@
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-02-05 12:19 EST
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0000030s latency).
+Other addresses for localhost (not scanned): ::1
+Not shown: 997 closed tcp ports (reset)
+PORT     STATE SERVICE   VERSION
+443/tcp  open  ssl/https
+| http-title: Wazuh
+|_Requested resource was /app/login?
+|_ssl-date: TLS randomness does not represent time
+| tls-alpn: 
+|_  http/1.1
+| ssl-cert: Subject: commonName=wazuh-dashboard/organizationName=Wazuh/countryName=US
+| Subject Alternative Name: IP Address:127.0.0.1
+| Not valid before: 2026-01-28T14:45:46
+|_Not valid after:  2036-01-26T14:45:46
+| fingerprint-strings: 
+|   DNSVersionBindReqTCP, RPCCheck: 
+|     HTTP/1.1 400 Bad Request
+|   FourOhFourRequest: 
+|     HTTP/1.1 401 Unauthorized
+|     osd-name: ryx
+|     x-frame-options: sameorigin
+|     content-type: application/json; charset=utf-8
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+|     content-length: 77
+|     Date: Thu, 05 Feb 2026 17:19:50 GMT
+|     Connection: close
+|     {"statusCode":401,"error":"Unauthorized","message":"Authentication required"}
+|   GetRequest: 
+|     HTTP/1.1 302 Found
+|     location: /app/login?
+|     osd-name: ryx
+|     x-frame-options: sameorigin
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     set-cookie: security_authentication=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure; HttpOnly; Path=/
+|     content-length: 0
+|     Date: Thu, 05 Feb 2026 17:19:50 GMT
+|     Connection: close
+|   HTTPOptions: 
+|     HTTP/1.1 404 Not Found
+|     osd-name: ryx
+|     x-frame-options: sameorigin
+|     content-type: application/json; charset=utf-8
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     content-length: 60
+|     Date: Thu, 05 Feb 2026 17:19:50 GMT
+|     Connection: close
+|     {"statusCode":404,"error":"Not Found","message":"Not Found"}
+|   RTSPRequest: 
+|     HTTP/1.1 404 Not Found
+|     osd-name: ryx
+|     x-frame-options: sameorigin
+|     content-type: application/json; charset=utf-8
+|     cache-control: private, no-cache, no-store, must-revalidate
+|     content-length: 60
+|     Date: Thu, 05 Feb 2026 17:19:55 GMT
+|     Connection: close
+|_    {"statusCode":404,"error":"Not Found","message":"Not Found"}
+3000/tcp open  ppp?
+| fingerprint-strings: 
+|   GetRequest: 
+|     HTTP/1.1 200 OK
+|     Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+|     Cross-Origin-Opener-Policy: same-origin
+|     Cross-Origin-Resource-Policy: same-origin
+|     Origin-Agent-Cluster: ?1
+|     Referrer-Policy: no-referrer
+|     Strict-Transport-Security: max-age=31536000; includeSubDomains
+|     X-Content-Type-Options: nosniff
+|     X-DNS-Prefetch-Control: off
+|     X-Download-Options: noopen
+|     X-Frame-Options: SAMEORIGIN
+|     X-Permitted-Cross-Domain-Policies: none
+|     X-XSS-Protection: 0
+|     Content-Type: text/html; charset=utf-8
+|     Content-Length: 245
+|     ETag: W/"f5-R5P68Km0RDBRoICl+CYC7+lG8V8"
+|     Date: Thu, 05 Feb 2026 17:19:49 GMT
+|     Connection: close
+|     <h2>Secure Register Form</h2>
+|     <form method="POST"
+|   HTTPOptions: 
+|     HTTP/1.1 200 OK
+|     Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+|     Cross-Origin-Opener-Policy: same-origin
+|     Cross-Origin-Resource-Policy: same-origin
+|     Origin-Agent-Cluster: ?1
+|     Referrer-Policy: no-referrer
+|     Strict-Transport-Security: max-age=31536000; includeSubDomains
+|     X-Content-Type-Options: nosniff
+|     X-DNS-Prefetch-Control: off
+|     X-Download-Options: noopen
+|     X-Frame-Options: SAMEORIGIN
+|     X-Permitted-Cross-Domain-Policies: none
+|     X-XSS-Protection: 0
+|     Allow: GET, HEAD
+|     Content-Length: 9
+|     Content-Type: text/plain
+|     Date: Thu, 05 Feb 2026 17:19:49 GMT
+|     Connection: close
+|     GET, HEAD
+|   Help, NCP: 
+|     HTTP/1.1 400 Bad Request
+|_    Connection: close
+9200/tcp open  ssl/http  Amazon OpenSearch REST API (Basic auth)
+|_http-title: Site doesn't have a title (text/plain; charset=UTF-8).
+| ssl-cert: Subject: commonName=wazuh-indexer/organizationName=Wazuh/countryName=US
+| Subject Alternative Name: IP Address:127.0.0.1
+| Not valid before: 2026-01-28T14:45:45
+|_Not valid after:  2036-01-26T14:45:45
+| http-auth: 
+| HTTP/1.1 401 Unauthorized\x0D
+|_  Basic realm=OpenSearch Security
+| http-methods: 
+|_  Potentially risky methods: DELETE
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port443-TCP:V=7.95%T=SSL%I=7%D=2/5%Time=6984D136%P=x86_64-pc-linux-gnu%
+SF:r(GetRequest,153,"HTTP/1\.1\x20302\x20Found\r\nlocation:\x20/app/login\
+SF:?\r\nosd-name:\x20ryx\r\nx-frame-options:\x20sameorigin\r\ncache-contro
+SF:l:\x20private,\x20no-cache,\x20no-store,\x20must-revalidate\r\nset-cook
+SF:ie:\x20security_authentication=;\x20Max-Age=0;\x20Expires=Thu,\x2001\x2
+SF:0Jan\x201970\x2000:00:00\x20GMT;\x20Secure;\x20HttpOnly;\x20Path=/\r\nc
+SF:ontent-length:\x200\r\nDate:\x20Thu,\x2005\x20Feb\x202026\x2017:19:50\x
+SF:20GMT\r\nConnection:\x20close\r\n\r\n")%r(HTTPOptions,13A,"HTTP/1\.1\x2
+SF:0404\x20Not\x20Found\r\nosd-name:\x20ryx\r\nx-frame-options:\x20sameori
+SF:gin\r\ncontent-type:\x20application/json;\x20charset=utf-8\r\ncache-con
+SF:trol:\x20private,\x20no-cache,\x20no-store,\x20must-revalidate\r\nconte
+SF:nt-length:\x2060\r\nDate:\x20Thu,\x2005\x20Feb\x202026\x2017:19:50\x20G
+SF:MT\r\nConnection:\x20close\r\n\r\n{\"statusCode\":404,\"error\":\"Not\x
+SF:20Found\",\"message\":\"Not\x20Found\"}")%r(FourOhFourRequest,1C0,"HTTP
+SF:/1\.1\x20401\x20Unauthorized\r\nosd-name:\x20ryx\r\nx-frame-options:\x2
+SF:0sameorigin\r\ncontent-type:\x20application/json;\x20charset=utf-8\r\nc
+SF:ache-control:\x20private,\x20no-cache,\x20no-store,\x20must-revalidate\
+SF:r\nset-cookie:\x20security_authentication=;\x20Max-Age=0;\x20Expires=Th
+SF:u,\x2001\x20Jan\x201970\x2000:00:00\x20GMT;\x20Secure;\x20HttpOnly;\x20
+SF:Path=/\r\ncontent-length:\x2077\r\nDate:\x20Thu,\x2005\x20Feb\x202026\x
+SF:2017:19:50\x20GMT\r\nConnection:\x20close\r\n\r\n{\"statusCode\":401,\"
+SF:error\":\"Unauthorized\",\"message\":\"Authentication\x20required\"}")%
+SF:r(RTSPRequest,13A,"HTTP/1\.1\x20404\x20Not\x20Found\r\nosd-name:\x20ryx
+SF:\r\nx-frame-options:\x20sameorigin\r\ncontent-type:\x20application/json
+SF:;\x20charset=utf-8\r\ncache-control:\x20private,\x20no-cache,\x20no-sto
+SF:re,\x20must-revalidate\r\ncontent-length:\x2060\r\nDate:\x20Thu,\x2005\
+SF:x20Feb\x202026\x2017:19:55\x20GMT\r\nConnection:\x20close\r\n\r\n{\"sta
+SF:tusCode\":404,\"error\":\"Not\x20Found\",\"message\":\"Not\x20Found\"}"
+SF:)%r(RPCCheck,1C,"HTTP/1\.1\x20400\x20Bad\x20Request\r\n\r\n")%r(DNSVers
+SF:ionBindReqTCP,1C,"HTTP/1\.1\x20400\x20Bad\x20Request\r\n\r\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port3000-TCP:V=7.95%I=7%D=2/5%Time=6984D135%P=x86_64-pc-linux-gnu%r(Get
+SF:Request,43E,"HTTP/1\.1\x20200\x20OK\r\nContent-Security-Policy:\x20defa
+SF:ult-src\x20'self';base-uri\x20'self';font-src\x20'self'\x20https:\x20da
+SF:ta:;form-action\x20'self';frame-ancestors\x20'self';img-src\x20'self'\x
+SF:20data:;object-src\x20'none';script-src\x20'self';script-src-attr\x20'n
+SF:one';style-src\x20'self'\x20https:\x20'unsafe-inline';upgrade-insecure-
+SF:requests\r\nCross-Origin-Opener-Policy:\x20same-origin\r\nCross-Origin-
+SF:Resource-Policy:\x20same-origin\r\nOrigin-Agent-Cluster:\x20\?1\r\nRefe
+SF:rrer-Policy:\x20no-referrer\r\nStrict-Transport-Security:\x20max-age=31
+SF:536000;\x20includeSubDomains\r\nX-Content-Type-Options:\x20nosniff\r\nX
+SF:-DNS-Prefetch-Control:\x20off\r\nX-Download-Options:\x20noopen\r\nX-Fra
+SF:me-Options:\x20SAMEORIGIN\r\nX-Permitted-Cross-Domain-Policies:\x20none
+SF:\r\nX-XSS-Protection:\x200\r\nContent-Type:\x20text/html;\x20charset=ut
+SF:f-8\r\nContent-Length:\x20245\r\nETag:\x20W/\"f5-R5P68Km0RDBRoICl\+CYC7
+SF:\+lG8V8\"\r\nDate:\x20Thu,\x2005\x20Feb\x202026\x2017:19:49\x20GMT\r\nC
+SF:onnection:\x20close\r\n\r\n\n\x20\x20\x20\x20<h2>Secure\x20Register\x20
+SF:Form</h2>\n\x20\x20\x20\x20<form\x20method=\"POST\"\x20")%r(Help,2F,"HT
+SF:TP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n")%r(NC
+SF:P,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\
+SF:n")%r(HTTPOptions,32A,"HTTP/1\.1\x20200\x20OK\r\nContent-Security-Polic
+SF:y:\x20default-src\x20'self';base-uri\x20'self';font-src\x20'self'\x20ht
+SF:tps:\x20data:;form-action\x20'self';frame-ancestors\x20'self';img-src\x
+SF:20'self'\x20data:;object-src\x20'none';script-src\x20'self';script-src-
+SF:attr\x20'none';style-src\x20'self'\x20https:\x20'unsafe-inline';upgrade
+SF:-insecure-requests\r\nCross-Origin-Opener-Policy:\x20same-origin\r\nCro
+SF:ss-Origin-Resource-Policy:\x20same-origin\r\nOrigin-Agent-Cluster:\x20\
+SF:?1\r\nReferrer-Policy:\x20no-referrer\r\nStrict-Transport-Security:\x20
+SF:max-age=31536000;\x20includeSubDomains\r\nX-Content-Type-Options:\x20no
+SF:sniff\r\nX-DNS-Prefetch-Control:\x20off\r\nX-Download-Options:\x20noope
+SF:n\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-Permitted-Cross-Domain-Policie
+SF:s:\x20none\r\nX-XSS-Protection:\x200\r\nAllow:\x20GET,\x20HEAD\r\nConte
+SF:nt-Length:\x209\r\nContent-Type:\x20text/plain\r\nDate:\x20Thu,\x2005\x
+SF:20Feb\x202026\x2017:19:49\x20GMT\r\nConnection:\x20close\r\n\r\nGET,\x2
+SF:0HEAD");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 29.93 seconds
